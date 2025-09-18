@@ -212,7 +212,7 @@ if(NOT "${SRB2_GIT_DIR}" STREQUAL "" AND "${SRB2_SDL2_EXE_NAME}" STREQUAL "")
 
 	list(APPEND EXE_NAME_PARTS "ringracers")
 
-	if(NOT "${SRB2_GIT_REVISION}" STREQUAL "master")
+	if(NOT "${SRB2_GIT_REVISION}" STREQUAL "master" AND NOT SRB2_CONFIG_UWP)
 		# substitute path-unsafe characters
 		string(REGEX REPLACE "[\\\/\^\$]" "_" SAFE_REVISION "${SRB2_GIT_REVISION}")
 		list(APPEND EXE_NAME_PARTS ${SAFE_REVISION})

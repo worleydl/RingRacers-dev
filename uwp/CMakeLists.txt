@@ -29,6 +29,7 @@ set(BinDeps
 
 	${RR_DIR}/_deps/uwplibs-src/x64/bin/dxil.dll
 	${RR_DIR}/_deps/uwplibs-src/x64/bin/libgallium_wgl.dll
+	${RR_DIR}/_deps/uwplibs-src/x64/bin/libglapi.dll
 	${RR_DIR}/_deps/uwplibs-src/x64/bin/libuwp.dll
 	${RR_DIR}/_deps/uwplibs-src/x64/bin/opengl32.dll
 	${RR_DIR}/_deps/uwplibs-src/x64/bin/SDL2.dll
