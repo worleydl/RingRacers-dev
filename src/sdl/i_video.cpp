@@ -29,6 +29,10 @@
 #pragma warning(disable : 4214 4244)
 #endif
 
+#ifdef _UWP
+extern "C" __declspec(dllimport) void uwp_GetScreenSize(int*, int*);
+#endif
+
 #ifdef HAVE_SDL
 #define _MATH_DEFINES_DEFINED
 #include "SDL.h"
@@ -251,7 +255,13 @@ static void SDLSetMode(int width, int height, SDL_bool fullscreen, SDL_bool repo
 		SDL_GL_SetSwapInterval(cv_vidwait.value ? 1 : 0);
 	}
 
+#ifndef _UWP
 	SDL_GetWindowSize(window, &width, &height);
+#else
+	// DLW: Something is breaking mesa "bridge" mode so need to always provide full screen size
+	uwp_GetScreenSize(&width, &height);
+#endif
+
 	vid.realwidth = static_cast<uint32_t>(width);
 	vid.realheight = static_cast<uint32_t>(height);
 
