@@ -178,12 +178,6 @@
 			"inherits": [ "__debug", "__ninja", "__vcpkg-toolchain" ]
 		},
 		{
-			"name": "ninja-vcpkg-uwp-debug",
-			"hidden": false,
-			"binaryDir": "build/${presetName}",
-			"inherits": [ "__debug", "__ninja", "__uwp", "__vcpkg-toolchain" ]
-		},
-		{
 			"name": "ninja-vcpkg-develop",
 			"hidden": false,
 			"binaryDir": "build/${presetName}",
@@ -196,18 +190,11 @@
 			"inherits": [ "__release", "__ninja", "__vcpkg-toolchain" ]
 		},
 		{
-			"name": "ninja-vcpkg-uwp-release",
-			"hidden": false,
-			"binaryDir": "build/${presetName}",
-			"inherits": [ "__release", "__ninja", "__uwp", "__vcpkg-toolchain" ]
-		},
-		{
 			"name": "ninja-vcpkg-testers",
 			"hidden": false,
 			"binaryDir": "build/${presetName}",
 			"inherits": [ "__testers", "__ninja", "__vcpkg-toolchain" ]
 		},
-
 		{
 			"name": "ninja-x86_mingw_static_vcpkg-debug",
 			"hidden": false,
@@ -240,6 +227,13 @@
 			"inherits": [ "__debug-cl", "__ninja", "__vcpkg-toolchain", "__x64-windows" ]
 		},
 		{
+			"name": "ninja-x64_windows_uwp_vcpkg-debug",
+			"hidden": false,
+			"binaryDir": "${sourceDir}/build/${presetName}",
+			"inherits": [ "__debug-cl", "__ninja", "__uwp", "__vcpkg-toolchain", "__x64-windows" ]
+		},
+
+		{
 			"name": "ninja-x64_windows_vcpkg-develop",
 			"hidden": false,
 			"binaryDir": "${sourceDir}/build/${presetName}",
@@ -250,6 +244,12 @@
 			"hidden": false,
 			"binaryDir": "${sourceDir}/build/${presetName}",
 			"inherits": [ "__release-cl", "__ninja", "__vcpkg-toolchain", "__x64-windows" ]
+		},
+		{
+			"name": "ninja-x64_windows_uwp_vcpkg-release",
+			"hidden": false,
+			"binaryDir": "${sourceDir}/build/${presetName}",
+			"inherits": [ "__release-cl", "__ninja", "__uwp", "__vcpkg-toolchain", "__x64-windows" ]
 		},
 
 		{

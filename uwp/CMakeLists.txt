@@ -25,11 +25,8 @@ add_executable(${PROJECT_NAME} WIN32
 )
 
 set(BinDeps
-	${RR_DIR}/bin/libringracers.dll
-
 	${RR_DIR}/_deps/uwplibs-src/x64/bin/dxil.dll
 	${RR_DIR}/_deps/uwplibs-src/x64/bin/libgallium_wgl.dll
-	${RR_DIR}/_deps/uwplibs-src/x64/bin/libglapi.dll
 	${RR_DIR}/_deps/uwplibs-src/x64/bin/libuwp.dll
 	${RR_DIR}/_deps/uwplibs-src/x64/bin/opengl32.dll
 	${RR_DIR}/_deps/uwplibs-src/x64/bin/SDL2.dll
@@ -68,12 +65,44 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 	${RR_DIR}/_deps/uwplibs-src/x64/include
 )
 
+set (VCPKG_BASE "${RR_DIR}/vcpkg_installed/x64-windows-static-md/lib")
 set(BinLibs
-	${RR_DIR}/src/libringracers.dll.a
+	${RR_DIR}/src/ringracers.lib
 
+	${RR_DIR}/src/acs/vm/ACSVM/acsvm.lib
+	${RR_DIR}/thirdparty/discord-rpc/discord-rpc.lib
+	${RR_DIR}/thirdparty/glad/glad.lib
+	${RR_DIR}/thirdparty/imgui/imgui.lib
+	${RR_DIR}/thirdparty/libwebm/libwebm_mkvmuxer.lib
+	${RR_DIR}/thirdparty/renamenoise/renamenoise.lib
+	${RR_DIR}/thirdparty/stb/Stb.lib
+	${RR_DIR}/thirdparty/tracy/TracyClient.lib
+	${RR_DIR}/thirdparty/vma/VulkanMemoryAllocator.lib
+	${RR_DIR}/thirdparty/xmp-lite/xmp-lite.lib
+
+	# vcpkg
+	${VCPKG_BASE}/jpeg.lib
+	${VCPKG_BASE}/libcurl.lib
+	${VCPKG_BASE}/libpng16.lib
+	${VCPKG_BASE}/ogg.lib
+	${VCPKG_BASE}/opus.lib
+	${VCPKG_BASE}/turbojpeg.lib
+	${VCPKG_BASE}/vorbis.lib
+	${VCPKG_BASE}/vorbisenc.lib
+	${VCPKG_BASE}/vorbisfile.lib
+	${VCPKG_BASE}/vpx.lib
+	${VCPKG_BASE}/yuv.lib
+	${VCPKG_BASE}/zlib.lib
+
+	# UWP specific stuff
 	${RR_DIR}/_deps/uwplibs-src/x64/lib/libuwp.lib
 	${RR_DIR}/_deps/uwplibs-src/x64/lib/SDL2.lib
+
+	# Sys libs
+	WS2_32.lib
+	OneCore.lib
+	WindowsApp.lib
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE ${BinLibs} WindowsApp.lib OneCore.lib)
+target_link_libraries(${PROJECT_NAME} PRIVATE ${BinLibs})
 set_target_properties(${PROJECT_NAME} PROPERTIES VS_WINDOWS_TARGET_PLATFORM_MIN_VERSION 10.0.19041.0)

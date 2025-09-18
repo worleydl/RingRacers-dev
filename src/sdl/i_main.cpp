@@ -361,7 +361,7 @@ int main(int argc, char **argv)
 
 #endif
 
-#ifdef _MSC_VER
+#if defined(_MSC_VER) && !defined(_UWP)
 int WINAPI WinMain(HINSTANCE pInstance, HINSTANCE pPrevInstance, LPSTR lpCmdLine, int nShowCmd)
 {
 	return main(__argc, __argv);
