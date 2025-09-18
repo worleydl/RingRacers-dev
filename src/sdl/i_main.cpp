@@ -47,6 +47,10 @@ extern "C" {
 //#define SDLMAIN
 #endif
 
+#ifdef _UWP
+#define SDLMAIN
+#endif
+
 #ifdef SDLMAIN
 #include "SDL_main.h"
 #elif defined(FORCESDLMAIN)
@@ -198,6 +202,7 @@ static void InitLogging(void)
 #if defined(_WIN32) && !defined(_MSC_VER)
 static void init_exchndl()
 {
+#ifndef _UWP
 	HMODULE exchndl_module = LoadLibraryA("exchndl.dll");
 
 	if (exchndl_module == NULL)
@@ -211,6 +216,7 @@ static void init_exchndl()
 		GetProcAddress(exchndl_module, "ExcHndlInit"));
 	if (pfnExcHndlInit != NULL)
 		(pfnExcHndlInit)();
+#endif
 }
 #else
 static void init_exchndl()

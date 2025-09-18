@@ -80,6 +80,13 @@
 			}
 		},
 		{
+			"name": "__uwp",
+			"hidden": true,
+			"cacheVariables": {
+				"SRB2_CONFIG_UWP": "ON"
+			}
+		},
+		{
 			"name": "__vcpkg-toolchain",
 			"hidden": true,
 			"cacheVariables": {
@@ -171,6 +178,12 @@
 			"inherits": [ "__debug", "__ninja", "__vcpkg-toolchain" ]
 		},
 		{
+			"name": "ninja-vcpkg-uwp-debug",
+			"hidden": false,
+			"binaryDir": "build/${presetName}",
+			"inherits": [ "__debug", "__ninja", "__uwp", "__vcpkg-toolchain" ]
+		},
+		{
 			"name": "ninja-vcpkg-develop",
 			"hidden": false,
 			"binaryDir": "build/${presetName}",
@@ -181,6 +194,12 @@
 			"hidden": false,
 			"binaryDir": "build/${presetName}",
 			"inherits": [ "__release", "__ninja", "__vcpkg-toolchain" ]
+		},
+		{
+			"name": "ninja-vcpkg-uwp-release",
+			"hidden": false,
+			"binaryDir": "build/${presetName}",
+			"inherits": [ "__release", "__ninja", "__uwp", "__vcpkg-toolchain" ]
 		},
 		{
 			"name": "ninja-vcpkg-testers",

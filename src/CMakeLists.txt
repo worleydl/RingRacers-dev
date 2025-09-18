@@ -1,4 +1,4 @@
-add_executable(SRB2SDL2 MACOSX_BUNDLE WIN32
+set(SRB2_MAIN_SOURCES
 	comptime.c
 	cxxutil.hpp
 	md5.c
@@ -175,6 +175,12 @@ add_executable(SRB2SDL2 MACOSX_BUNDLE WIN32
 	sanitize.cpp
 	p_deepcopy.cpp
 )
+
+if (NOT SRB2_CONFIG_UWP)
+	add_executable(SRB2SDL2 MACOSX_BUNDLE WIN32 ${SRB2_MAIN_SOURCES})
+else()
+	add_library(SRB2SDL2 SHARED ${SRB2_MAIN_SOURCES})
+endif()
 
 set_target_properties(SRB2SDL2 PROPERTIES MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/sdl/macosx/MacOSXBundleInfo.plist.in")
 
@@ -851,15 +857,17 @@ if("${CMAKE_SYSTEM_NAME}" STREQUAL Windows AND NOT "${SRB2_CONFIG_INTERNAL_LIBRA
 
 		#message(STATUS ADDITIONAL_DLLS="${ADDITIONAL_DLLS}")
 	endif()
-	add_custom_command(TARGET SRB2SDL2 POST_BUILD
-		COMMAND ${CMAKE_COMMAND} -E copy_if_different
-			$<TARGET_RUNTIME_DLLS:SRB2SDL2>
-			${ADDITIONAL_DLLS}
+	if(NOT SRB2_CONFIG_UWP)
+		add_custom_command(TARGET SRB2SDL2 POST_BUILD
+			COMMAND ${CMAKE_COMMAND} -E copy_if_different
+				$<TARGET_RUNTIME_DLLS:SRB2SDL2>
+				${ADDITIONAL_DLLS}
 
-			$<TARGET_FILE_DIR:SRB2SDL2>
-		COMMAND_EXPAND_LISTS
-		COMMENT "Copying runtime DLLs"
-	)
+				$<TARGET_FILE_DIR:SRB2SDL2>
+			COMMAND_EXPAND_LISTS
+			COMMENT "Copying runtime DLLs"
+		)
+	endif()
 endif()
 
 # Setup clang-tidy

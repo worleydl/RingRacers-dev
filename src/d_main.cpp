@@ -2312,6 +2312,8 @@ const char *D_Home(void)
 
 #ifdef ANDROID
 	return "/data/data/org.srb2/";
+#elif _UWP
+	return "E:\\ringracers";
 #endif
 
 	if (M_CheckParm("-home") && M_IsNextParm())
