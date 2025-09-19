@@ -82,8 +82,10 @@ extern "C" {
 //#define PARANOIA // do some tests that never fail but maybe
 // turn this on by make etc.. DEBUGMODE = 1 or use the Debug profile in the VC++ projects
 //#endif
+#ifndef _UWP // Logging really kills performance on UWP with an external drive
 #if defined (_WIN32) || (defined (__unix__) && !defined (MSDOS)) || defined(__APPLE__) || defined (UNIXCOMMON) || defined (macintosh)
 #define LOGMESSAGES // write message in log.txt
+#endif
 #endif
 
 #ifdef LOGMESSAGES
