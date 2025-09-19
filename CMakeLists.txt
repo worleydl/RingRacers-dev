@@ -132,7 +132,7 @@ if(NOT SRB2_CONFIG_UWP)
 else()
 	FetchContent_Declare(UwpLibs
 	    GIT_REPOSITORY https://github.com/worleydl/uwp-dep.git
-	    GIT_TAG 0ec87d2406b47743772e2787654275a6f6c0e284
+	    GIT_TAG daf2fb4ba18974bd25ebcc5ed4bba7a4b1ee33ed
 	)
 	FetchContent_MakeAvailable(UwpLibs)
 	add_compile_definitions(_UWP)

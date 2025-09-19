@@ -1177,8 +1177,13 @@ void D_SRB2Loop(void)
 		{
 			INT64 elapsed = (INT64)(finishprecise - enterprecise);
 
+#ifndef _UWP
 			// in the case of "match refresh rate" + vsync, don't sleep at all
 			const boolean vsync_with_match_refresh = cv_vidwait.value && cv_fpscap.value == 0;
+#else
+			// [UWP]: This is usually a good idea but for some reason no sleep really screws up the frame timings on xbox
+			const boolean vsync_with_match_refresh = false;
+#endif
 
 			if (elapsed > 0 && (INT64)capbudget > elapsed && !vsync_with_match_refresh)
 			{

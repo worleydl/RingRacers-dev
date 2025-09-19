@@ -30,7 +30,8 @@
 #endif
 
 #ifdef _UWP
-extern "C" __declspec(dllimport) void uwp_GetScreenSize(int*, int*);
+extern "C" __declspec(dllimport) float uwp_GetRefreshRate();
+extern "C" __declspec(dllimport) void  uwp_GetScreenSize(int*, int*);
 #endif
 
 #ifdef HAVE_SDL
@@ -201,6 +202,10 @@ static void SDLSetMode(int width, int height, SDL_bool fullscreen, SDL_bool repo
 
 	realwidth = vid.width;
 	realheight = vid.height;
+
+#ifdef _UWP
+	fullscreen = SDL_TRUE; // Fixes tiny loading screen
+#endif
 
 	if (window)
 	{
@@ -1433,6 +1438,7 @@ boolean VID_CheckRenderer(void)
 static UINT32 refresh_rate;
 static UINT32 VID_GetRefreshRate(void)
 {
+#ifndef _UWP
 	int index = SDL_GetWindowDisplayIndex(window);
 	SDL_DisplayMode m;
 
@@ -1449,6 +1455,9 @@ static UINT32 VID_GetRefreshRate(void)
 	}
 
 	return m.refresh_rate;
+#else
+	return ceil(uwp_GetRefreshRate());
+#endif
 }
 
 INT32 VID_SetMode(INT32 modeNum)
